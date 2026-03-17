@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa de Parentalidade iFood</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #fdfaf8; }
+        .page-transition { transition: all 0.5s ease-in-out; }
+        .ifood-red { color: #ea1d2c; }
+        .bg-soft-peach { background-color: #fff5f2; }
+        .card-shadow { box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div x-data="{ step: 1, totalSteps: 6 }" class="relative w-full max-w-2xl bg-white rounded-3xl card-shadow overflow-hidden min-h-[600px] flex flex-col">
+        
+        <div class="absolute top-0 left-0 w-full h-1.5 bg-gray-100">
+            <div class="h-full bg-red-400 page-transition" :style="`width: ${(step / totalSteps) * 100}%`"></div >
+        </div>
+
+        <div class="flex-grow p-8 md:p-12 flex flex-col justify-center">
+            
+            <div x-show="step === 1" x-transition class="text-center">
+                <div class="mb-6 flex justify-center">
+                    <div class="w-20 h-20 bg-red-50 rounded-full flex items-center justify-center">
+                        <span class="text-4xl">❤️</span>
+                    </div>
+                </div>
+                <h1 class="text-3xl font-bold text-gray-800 mb-4">Olá, FoodLover!</h1>
+                <p class="text-gray-600 leading-relaxed mb-6">
+                    Parabéns por este momento tão importante! Estamos felizes em te receber no <strong>Programa de Parentalidade do iFood</strong>. Um espaço de acolhimento e cuidado para você e sua família.
+                </p>
+                <div class="bg-soft-peach p-4 rounded-xl text-sm text-gray-700">
+                    Vamos juntos nessa jornada? Conheça as 4 fases do programa e os mimos preparados para você.
+                </div>
+            </div>
+
+            <div x-show="step === 2" x-transition>
+                <span class="text-xs font-bold uppercase tracking-widest text-red-400">Fase 01</span>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Tempo de Acolher</h2>
+                <p class="text-sm text-gray-500 mb-6 italic">Inscrição até 12 semanas de gestação</p>
+                
+                <ul class="space-y-4 text-gray-700 text-sm">
+                    <li class="flex gap-3"><span>📝</span> <a href="#" class="text-red-500 underline">Mapeamento de saúde</a>: formulário da gestante.</li>
+                    <li class="flex gap-3"><span>🤝</span> <strong>Acolhimento social</strong>: nossa assistente social entrará em contato.</li>
+                    <li class="flex gap-3"><span>💰</span> <a href="#" class="text-red-500 underline">Isenção de copay</a>: preencha para garantir o benefício.</li>
+                    <li class="flex gap-3"><span>💡</span> <a href="#" class="text-red-500 underline">Mentorias e Trilhas</a>: agende sua sessão ou acesse a trilha.</li>
+                </ul>
+                <p class="mt-6 text-xs text-gray-400 border-t pt-4">🎁 Ao completar, você recebe o <strong>Kit para Mães</strong>.</p>
+            </div>
+
+            <div x-show="step === 3" x-transition>
+                <span class="text-xs font-bold uppercase tracking-widest text-orange-400">Fase 02</span>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Tempo de Planejar</h2>
+                <p class="text-sm text-gray-500 mb-6 italic">13 semanas até o nascimento</p>
+                
+                <ul class="space-y-4 text-gray-700 text-sm">
+                    <li class="flex gap-3"><span>📅</span> Realize sua sessão de mentoria.</li>
+                    <li class="flex gap-3"><span>📊</span> <a href="#" class="text-red-500 underline">Novo mapeamento de saúde</a>.</li>
+                    <li class="flex gap-3"><span>🗣️</span> <a href="#" class="text-red-500 underline">Roda de conversa</a> para pais.</li>
+                    <li class="flex gap-3"><span>📖</span> Preparação para licença (recebimento do Playbook).</li>
+                </ul>
+                <p class="mt-6 text-xs text-gray-400 border-t pt-4">🎁 Ao completar, você recebe o <strong>Kit para Bebês</strong>.</p>
+            </div>
+
+            <div x-show="step === 4" x-transition>
+                <span class="text-xs font-bold uppercase tracking-widest text-blue-400">Fase 03</span>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Tempo de Cuidar</h2>
+                <p class="text-sm text-gray-500 mb-6 italic">Nascimento até o retorno</p>
+                
+                <ul class="space-y-4 text-gray-700 text-sm">
+                    <li class="flex gap-3"><span>🏥</span> <a href="#" class="text-red-500 underline">Inclusão do bebê</a> no plano de saúde via portal.</li>
+                    <li class="flex gap-3"><span>👶</span> <a href="#" class="text-red-500 underline">Formulário de saúde</a> do bebê.</li>
+                    <li class="flex gap-3"><span>🗓️</span> Agendamento da licença paternidade.</li>
+                    <li class="flex gap-3"><span>🔄</span> Reonboarding e acolhimento no retorno.</li>
+                </ul>
+                <p class="mt-6 text-xs text-gray-400 border-t pt-4">🎁 Recebimento da <strong>Cesta Nascimento + Reembolso</strong>.</p>
+            </div>
+
+            <div x-show="step === 5" x-transition>
+                <span class="text-xs font-bold uppercase tracking-widest text-green-400">Fase 04</span>
+                <h2 class="text-2xl font-bold text-gray-800 mb-2">Tempo de Sustentar</h2>
+                <p class="text-sm text-gray-500 mb-6 italic">Retorno + 6 meses</p>
+                
+                <div class="space-y-4 text-gray-700 text-sm bg-green-50 p-6 rounded-2xl">
+                    <p>• Última sessão de mentoria.</p>
+                    <p>• Mapeamento final de saúde.</p>
+                    <p>• Encerramento do acolhimento social.</p>
+                    <p>• Despedida oficial do programa.</p>
+                </div>
+            </div>
+
+            <div x-show="step === 6" x-transition class="text-center">
+                <img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?auto=format&fit=crop&q=80&w=400" alt="Cuidado" class="w-full h-48 object-cover rounded-2xl mb-6 shadow-sm">
+                <h2 class="text-2xl font-bold text-gray-800 mb-4">Gente vem primeiro.</h2>
+                <p class="text-gray-600 mb-6">
+                    Estamos aqui para apoiar você em cada passo. #AllTogether, cuidamos e construímos o futuro lado a lado.
+                </p>
+                <p class="text-sm font-semibold text-red-500">Dúvidas? Estamos à disposição!</p>
+            </div>
+
+        </div>
+
+        <div class="p-8 flex justify-between items-center bg-gray-50">
+            <button 
+                @click="step > 1 ? step-- : null" 
+                class="text-gray-400 hover:text-gray-600 font-medium disabled:opacity-30"
+                :disabled="step === 1">
+                Anterior
+            </button>
+            
+            <div class="flex space-x-2">
+                <template x-for="i in totalSteps">
+                    <div class="w-2 h-2 rounded-full" :class="step === i ? 'bg-red-400' : 'bg-gray-300'"></div>
+                </template>
+            </div>
+
+            <button 
+                @click="step < totalSteps ? step++ : step = 1" 
+                class="bg-red-500 hover:bg-red-600 text-white px-6 py-2 rounded-full font-medium transition-colors shadow-md shadow-red-200">
+                <span x-text="step === totalSteps ? 'Reiniciar' : 'Próximo'"></span>
+            </button>
+        </div>
+    </div>
+
+</body>
+</html>
